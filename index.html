@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Youth Christmas Emoji Song Guess</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        background: linear-gradient(135deg, #00172e, #003b73, #0074d9);
+        position: relative;
+        color: white;
+    }
+
+    .snowflake {
+        position: fixed;
+        top: -10px;
+        color: white;
+        font-size: 20px;
+        animation: fall linear infinite;
+        opacity: 0.9;
+    }
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* Border Frame */
+    .border-frame {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 15px solid rgba(255,255,255,0.6);
+        border-radius: 20px;
+        box-shadow: 0 0 25px #fff inset, 0 0 25px #fff;
+        pointer-events: none;
+    }
+
+    .container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        z-index: 2;
+        opacity: 1;
+        transition: opacity 0.6s ease;
+    }
+
+    h1 { font-size: 55px; font-weight: 800; text-shadow: 0 0 15px #fff; }
+    h3 { font-size: 26px; margin-top: 10px; text-shadow: 0 0 10px #fff; }
+    p { margin-top: 15px; font-size: 20px; }
+
+    #emoji {
+        font-size: 140px;
+        margin-top: 40px;
+        display: flex;
+        gap: 40px;
+        filter: drop-shadow(0 0 25px #fff);
+    }
+
+    #answer {
+        margin-top: 25px;
+        font-size: 55px;
+        font-weight: 800;
+        filter: blur(12px);
+        transition: 0.4s ease;
+        color: #ffea00;
+        text-shadow: 0 0 18px #ffea00, 0 0 28px #fff;
+    }
+
+    .btn {
+        margin-top: 25px;
+        padding: 15px 30px;
+        font-size: 20px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        background: #fff;
+        color: #000;
+        font-weight: 700;
+        transition: 0.3s;
+        box-shadow: 0 0 15px #fff;
+    }
+    .btn:hover { transform: scale(1.12); }
+    .nextBtn { background: #00ff99; }
+
+
+@media (max-width: 600px) {
+
+    h1 { font-size: 32px; }
+    h3 { font-size: 18px; }
+    p { font-size: 16px; }
+
+    #emoji {
+        font-size: 50px;
+        gap: 5px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+
+    #emoji span { font-size: 50px !important; }
+
+    #answer {
+        font-size: 32px;
+        margin-top: 15px;
+    }
+
+    .btn {
+        font-size: 16px;
+        padding: 10px 22px;
+        margin-top: 18px;
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    .border-frame {
+        border: 8px solid rgba(255,255,255,0.6);
+        border-radius: 15px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="border-frame"></div>
+<div class="container" id="mainBox">
+    <h1>Youth Christmas 🎄</h1>
+    <h3>Emoji Guess – Telugu Christian Songs</h3>
+    <p>🔹 Guess the song from emojis<br>🔹 Click "Show Answer" to reveal<br>🔹 Click "Next Song" to continue</p>
+    <p style="margin-top: 50px; font-size: 20px; opacity: 0.8;">Presented by<br><b>Your Church Name</b></p>
+    <button class="btn" onclick="startGame()">Start Game</button>
+</div>
+
+<script>
+const songs = [
+    { emoji: ["👣", "✝️", "👑"], ans: "Yesu Naduchunna Maargam" },
+    { emoji: ["🙏", "❤️", "🛡️"], ans: "Yesayya Na Rakshaka" },
+    { emoji: ["📖", "✨", "❤️"], ans: "Antha Nee Kerevade" },
+    { emoji: ["👑", "🙌", "🎶"], ans: "Hosanna" },
+    { emoji: ["😊", "🎵", "❤️"], ans: "Entho Madhuramu Nee Naamamu" },
+    { emoji: ["👦", "👑", "✝️"], ans: "Yesu Prati Roju Naatho Untadu" },
+    { emoji: ["🧱", "🙌", "✝️"], ans: "Yehova Naa Adharam" },
+    { emoji: ["🌟", "👶", "✝️"], ans: "Oho Mariya Yesayya" },
+    { emoji: ["🎺", "👑", "✨"], ans: "Rajaadhi Raaja" },
+    { emoji: ["🔥", "❤️", "✝️"], ans: "Prema Prema Yesayya" }
+];
+
+let index = 0;
+
+function startGame() {
+    fadeOut(() => loadSong());
+}
+
+function fadeOut(callback) {
+    const box = document.getElementById("mainBox");
+    box.style.opacity = 0;
+    setTimeout(() => {
+        callback();
+        box.style.opacity = 1;
+    }, 300);
+}
+
+function loadSong() {
+    const box = document.getElementById("mainBox");
+    box.innerHTML = `
+        <h2 style="font-size:32px; font-weight:700;">Song ${index + 1} / ${songs.length}</h2>
+        <div id="emoji">${songs[index].emoji.join(" <span style='font-size:80px;'>+</span> ")}</div>
+        <div id="answer">${songs[index].ans}</div>
+        <button class="btn" onclick="reveal()">Show Answer</button>
+        <button class="btn nextBtn" onclick="nextSong()">Next Song</button>
+    `;
+}
+
+function reveal() {
+    const ans = document.getElementById("answer");
+    ans.style.filter = "blur(0px)";
+    ans.style.transform = "scale(1.2)";
+    setTimeout(() => { ans.style.transform = "scale(1)"; }, 500);
+}
+
+function nextSong() {
+    index++;
+    if (index >= songs.length) return finish();
+    fadeOut(() => loadSong());
+}
+
+function finish() {
+    fadeOut(() => {
+        const box = document.getElementById("mainBox");
+        box.innerHTML = `
+            <h1 style="font-size:55px;">🎉 Completed! 🎉</h1>
+            <h3 style="font-size:26px; margin-top:20px;">You finished all 10 songs!</h3>
+            <p style="margin-top:20px; font-size:24px;">Merry Christmas 🎄✨</p>
+            <button class="btn" onclick="restart()">Play Again</button>
+        `;
+    });
+}
+
+function restart() {
+    index = 0;
+    fadeOut(() => loadSong());
+}
+</script>
+</body>
+</html>
